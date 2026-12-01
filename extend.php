@@ -96,8 +96,8 @@ if (class_exists(\FoF\Byobu\Events\RecipientsChanged::class)) {
 }
 
 // The Page Builder block only offers the widget in its editor; the client fetches like every other host.
-if (class_exists(\Ernestdefoe\PageBuilder\Extend\PageBuilderBlock::class)) {
-    $extenders[] = new \Ernestdefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\LatestReplies\Widget\LatestRepliesBlock::class);
+if (class_exists(\ErnestDefoe\PageBuilder\Extend\PageBuilderBlock::class)) {
+    $extenders[] = new \ErnestDefoe\PageBuilder\Extend\PageBuilderBlock(\ErnestDefoe\LatestReplies\Widget\LatestRepliesBlock::class);
 }
 
 return $extenders;
