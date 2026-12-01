@@ -203,6 +203,7 @@ class LatestRepliesTest extends TestCase
         // A crawler (by User-Agent, also in PHP's globals, and by IP) asks first, filling the cache.
         $previous = $_SERVER['HTTP_USER_AGENT'] ?? null;
         $_SERVER['HTTP_USER_AGENT'] = 'Googlebot';
+
         try {
             $request = $this->request('GET', '/api/latest-replies');
             $crawler = new ServerRequest(['REMOTE_ADDR' => '6.6.6.6', 'HTTP_USER_AGENT' => 'Googlebot'], [], $request->getUri(), 'GET', 'php://temp', ['User-Agent' => 'Googlebot']);
@@ -241,6 +242,7 @@ class LatestRepliesTest extends TestCase
         // A change, then the API fails: guests get nothing, not the list from before the change.
         $this->patch(1, '/api/discussions/1', ['type' => 'discussions', 'id' => '1', 'attributes' => ['isHidden' => true]]);
         FailingApi::$failing = true;
+
         try {
             $this->assertSame([], $this->rows(null));
             $this->assertSame([], $this->rows(null));

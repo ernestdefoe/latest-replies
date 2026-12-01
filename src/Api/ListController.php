@@ -11,7 +11,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/latest-replies?tag={slug}&limit={n}
+ * GET /api/latest-replies?tag={slug}&limit={n}.
  *
  * The rows for whoever asks. A viewer who may not see the forum gets an empty
  * list (the API Feed asks refuses them).

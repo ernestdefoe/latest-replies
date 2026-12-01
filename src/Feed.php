@@ -6,9 +6,9 @@ use Flarum\Api\Client;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Http\UrlGenerator;
+use Flarum\Locale\LocaleManager;
 use Flarum\Post\Post;
 use Flarum\User\User;
-use Flarum\Locale\LocaleManager;
 use Illuminate\Contracts\Cache\LockProvider;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Cache\Repository as Cache;
@@ -111,6 +111,7 @@ class Feed
             if (is_array($entry)) {
                 return $entry['rows'];
             }
+
             try {
                 $lock->block(3);
             } catch (LockTimeoutException) {
