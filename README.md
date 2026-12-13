@@ -22,7 +22,11 @@ A widget of the newest replies on your Flarum 2 forum: in the sidebar, at the to
 
 ```sh
 composer require ernestdefoe/latest-replies
+php flarum extension:enable ernestdefoe-latest-replies
+php flarum cache:clear
 ```
+
+You can also enable **Latest Replies** in the admin panel instead of the second command.
 
 ## Update
 
